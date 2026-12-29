@@ -1,54 +1,69 @@
 # AWS Static Website Hosting and S3 Storage Management
 
-## Project Overview
+## 1. Project Overview
 
-This project demonstrates hosting a static website using Amazon S3 and managing storage access and object versions.
+This project demonstrates static website hosting using Amazon S3, object version management, and AWS access-control configuration.
 
-## AWS Services used
-.Amazon S3
-.AWS IAM
-.S3 Versioning
-.S3 Bucket Policy
+## 2. AWS Services Used
 
-## Architecture
-User Browser
-    |
-    v
-Amazon S3 Static Website Endpoint
-    |
-    v
-S3 bucket
-    |
-    +-- index.html
-    |
-    +-- style.css
+- Amazon S3
+- AWS IAM
+- S3 Static Website Hosting
+- S3 Bucket Versioning
+- S3 Bucket Policy
 
-## Implementation
+## 3. Architecture
 
-1. Created an S3 bucket.
-2. Uploaded HTML and CSS website files.
+```text
+        User Browser
+             |
+             v
+    S3 Website Endpoint
+             |
+             v
+       Amazon S3 Bucket
+          /       \
+         v         v
+    index.html   style.css
+```
+
+## 4. Implementation
+
+1. Created an S3 bucket named tara-cloud-portfolio-2027.
+2. Uploaded index.html and style.css.
 3. Enabled static website hosting.
-4. Configured a bucket policy for public read acess.
-5. Enabled S3 Versioning.
-6. uploaded multiple versions of a tedt file to understand object version management
-7. Created and reviewed an IAM read-only policy for the project bucket.
+4. Configured a bucket policy for public read access.
+5. Enabled S3 bucket versioning.
+6. Uploaded multiple versions of a test object.
+7. Practised restoring earlier object content.
+8. Created and reviewed an IAM read-only policy.
 
-## IAM Policy
+## 5. IAM Configuration
 
-Created a policy named PortfolioBucketReadOnly with the following permissions:
+Policy name: PortfolioBucketReadOnly
 
-1. s3:ListObject
-2. s3:GetObject
+Permissions:
+- s3:ListBucket
+- s3:GetObject
 
-The policy was created and reviewed but not attched to an IAM identity.
+The policy was created and reviewed but was not attached to an IAM identity.
 
-## Security
-The website bucket allows public read access to its objects. No confidential information should be stored in this public bucket.
+## 6. Security Considerations
 
-## Learning Outcomes 
+- Public read access is enabled for website objects.
+- Sensitive information must not be stored in the public bucket.
+- IAM permissions should follow least privilege.
+- AWS credentials must never be committed to GitHub.
 
-.S3 bucket creation and configuration
-.static website hosting
-.Bucket Policies and public access
-.IAM policies and least privilege
-.S3 object versioning
+## 7. Learning Outcomes
+
+- S3 bucket creation and management
+- Static website hosting
+- Bucket policies and access permissions
+- Object versioning and recovery
+- IAM policies
+- Git and GitHub version control
+
+## 8. Project Status
+
+Implementation completed; final validation and documentation review in progress.
